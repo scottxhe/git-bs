@@ -4,7 +4,7 @@ git_branch_line() {
 	# Direction
 	DIR=$1
 
-	if [ ! -a .git ]; then
+	if [ ! -d .git ]; then
 		return	
 	fi
 
