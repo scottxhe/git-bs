@@ -29,7 +29,6 @@ git_branch_line() {
 
 	# Output the line
 	while (true); do
-		echo 'sfdsf' > .debug
 		BR=$(git --no-pager reflog | grep -oP  '(?<=from\s).+(?=\sto)' | head -n 50 | cat -n | sort -uk2 | sort -n | cut -f2- | sed -n ${LINE}p)
 
 		# Only pick an existing branch
@@ -49,8 +48,8 @@ git_branch_line() {
 	READLINE_LINE_INDEX_LAST=$((${#READLINE_LINE_TOKENS[@]} - 1))
 	READLINE_LINE_LAST_TOKEN_VALUE=${READLINE_LINE_TOKENS[$READLINE_LINE_INDEX_LAST]}
 
-	echo $READLINE_LINE_INDEX_LAST > .debug
-	echo $READLINE_LINE_LAST_TOKEN_VALUE >> .debug
+	#echo $READLINE_LINE_INDEX_LAST > .debug
+	#echo $READLINE_LINE_LAST_TOKEN_VALUE >> .debug
 
 	git rev-parse --verify "$READLINE_LINE_LAST_TOKEN_VALUE" &> /dev/null
 
@@ -62,7 +61,7 @@ git_branch_line() {
 			READLINE_LINE="${READLINE_LINE}${READLINE_LINE_TOKENS[$i]} "
 		done
 
-		echo "$READLINE_LINE" >> .debug
+		#echo "$READLINE_LINE" >> .debug
 	fi
 
 	READLINE_LINE="${READLINE_LINE}$BR"
