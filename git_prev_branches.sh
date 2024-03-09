@@ -20,13 +20,11 @@ git_branch_line() {
 	 echo -n 0 > .git_line
 	fi
 
-
 	if [ -a .git_line ]; then
 		LINE=$(cat .git_line)
 	else 
 		LINE=0
 	fi
-
 
 	BRANCHES_TOTAL=$(git --no-pager reflog | grep -oP  '(?<=from\s).+(?=\sto)' | cat -n | sort -uk2 | sort -n | cut -f2- | head -n "$MAX_PREV_BRANCHES" | wc -l)
 
@@ -93,3 +91,8 @@ set_line() {
 		fi
 	fi
 }
+
+bind -x '"\ej": "git_branch_line"'
+bind -x '"\ek": "git_branch_line 0"'
+bind -x '"\el": "git_branch_line 2"'
+
