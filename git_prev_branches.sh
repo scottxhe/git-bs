@@ -8,6 +8,10 @@ git_branch_line() {
 		return	
 	fi
 
+	if [ -z "$MAX_PREV_BRANCHES" ]; then
+		MAX_PREV_BRANCHES=30
+	fi
+
 	if [ -z "$DIR" ]; then
 		DIR=1
 	fi
@@ -23,13 +27,14 @@ git_branch_line() {
 		LINE=0
 	fi
 
-	BRANCHES_TOTAL=$(git --no-pager reflog | grep -oP  '(?<=from\s).+(?=\sto)' | head -n 50 | cat -n | sort -uk2 | sort -n | cut -f2- | wc -l)
+
+	BRANCHES_TOTAL=$(git --no-pager reflog | grep -oP  '(?<=from\s).+(?=\sto)' | cat -n | sort -uk2 | sort -n | cut -f2- | head -n "$MAX_PREV_BRANCHES" | wc -l)
 
 	set_line
 
 	# Output the line
 	while (true); do
-		BR=$(git --no-pager reflog | grep -oP  '(?<=from\s).+(?=\sto)' | head -n 50 | cat -n | sort -uk2 | sort -n | cut -f2- | sed -n ${LINE}p)
+		BR=$(git --no-pager reflog | grep -oP  '(?<=from\s).+(?=\sto)' | cat -n | sort -uk2 | sort -n | cut -f2- | head -n "$MAX_PREV_BRANCHES" | sed -n ${LINE}p)
 
 		# Only pick an existing branch
 		git br | grep -q "$BR"
