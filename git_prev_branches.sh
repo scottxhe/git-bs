@@ -35,7 +35,7 @@ git_branch_line() {
 		BR=$(git --no-pager reflog | grep -oP  '(?<=from\s).+(?=\sto)' | cat -n | sort -uk2 | sort -n | cut -f2- | head -n "$MAX_PREV_BRANCHES" | sed -n ${LINE}p)
 
 		# Only pick an existing branch
-		git br | grep -q "$BR"
+		git br -l "$BR" | grep -q "$BR"
 
 		if [ "$?" -eq 0 ]; then
 			break		
