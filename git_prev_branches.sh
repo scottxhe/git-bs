@@ -5,7 +5,11 @@ git_branch_line() {
 	DIR=$1
 
 	if [ ! -d .git ]; then
-		return	
+		cd ..
+		if [ ! -d .git ]; then
+		 echo 'no .git directory'
+		 return
+		fi
 	fi
 
 	if [ -z "$MAX_PREV_BRANCHES" ]; then
