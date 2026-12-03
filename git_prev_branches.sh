@@ -30,13 +30,18 @@ git_branch_line() {
 		LINE=0
 	fi
 
-	BRANCHES_TOTAL=$(git --no-pager reflog | grep -oP  '(?<=from\s).+(?=\sto)' | cat -n | sort -uk2 | sort -n | cut -f2- | head -n "$MAX_PREV_BRANCHES" | wc -l)
+	BRANCHES_TOTAL=$(git --no-pager reflog | grep -oP  '(?<=from\s).+(?=\sto)' | cat -n | sort -uk2 | sort -n | cut -f2- | head -n "$MAX_PREV_BRANCHES" | grep -v `git branch --show-current` | wc -l)
 
 	set_line
 
 	# Output the line
 	while (true); do
-		BR=$(git --no-pager reflog | grep -oP  '(?<=from\s).+(?=\sto)' | cat -n | sort -uk2 | sort -n | cut -f2- | head -n "$MAX_PREV_BRANCHES" | sed -n ${LINE}p)
+		if [ $DIR -eq 3 ]; then
+	 		BR=$(git branch --show-current)	
+			break
+		fi
+
+		BR=$(git --no-pager reflog | grep -oP  '(?<=from\s).+(?=\sto)' | cat -n | sort -uk2 | sort -n | cut -f2- | head -n "$MAX_PREV_BRANCHES" | grep -v `git branch --show-current` | sed -n ${LINE}p)
 
 		# Only pick an existing branch
 		git br -l "$BR" | grep -q "$BR"
@@ -58,9 +63,9 @@ git_branch_line() {
 	#echo $READLINE_LINE_INDEX_LAST > .debug
 	#echo $READLINE_LINE_LAST_TOKEN_VALUE >> .debug
 
+	# Check if it is or was a valid branch or commit
 	git rev-parse --verify "$READLINE_LINE_LAST_TOKEN_VALUE" &> /dev/null
 
-	# Check if it is or was a valid branch or commit
 	if [ "$?" -eq 0 ]; then
 		READLINE_LINE=""
 
@@ -99,4 +104,4 @@ set_line() {
 bind -x '"\ej": "git_branch_line"'
 bind -x '"\ek": "git_branch_line 0"'
 bind -x '"\el": "git_branch_line 2"'
-
+bind -x '"\eh": "git_branch_line 3"'
